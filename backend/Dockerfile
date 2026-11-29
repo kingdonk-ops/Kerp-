@@ -11,7 +11,7 @@
 # propose digest refreshes. Keep both FROM lines identical.
 
 # --- build: runtime virtualenv + the kerp-backend wheel -----------------------------------
-FROM python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df AS build
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS build
 
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PIP_NO_CACHE_DIR=1 \
@@ -37,7 +37,7 @@ RUN /opt/buildenv/bin/hatchling build --target wheel --directory /wheels \
     && /opt/venv/bin/pip check
 
 # --- runtime ------------------------------------------------------------------------------
-FROM python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df AS runtime
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS runtime
 
 # Production (the default) refuses to start without KERP_DEFAULT_TENANT_ID; auth also needs a
 # JWT signing key and KERP_REDIS_URL. See README.md "Container image".
